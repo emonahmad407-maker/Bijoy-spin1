@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চা সিক্কা - বিজয় কনসার্ট স্পেশাল স্পিন</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bengali Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --cream-bg: #FAF5E4;
+            --navy-dark: #0B1D33;
+            --orange-vibrant: #FF5500;
+            --gold-accent: #F59E0B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background-color: #FAF5E4;
+            color: #0B1D33;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 85, 0, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 88% 90%, rgba(11, 29, 51, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.11) 0%, transparent 55%);
+            overflow-x: hidden;
+        }
+
+        /* Festive Concert String Lights */
+        .concert-lights {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 7px 14px;
+            background: linear-gradient(90deg, #0B1D33 0%, #17355A 50%, #0B1D33 100%);
+            border-bottom: 2px solid #F59E0B;
+        }
+
+        .bulb {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: bulbGlow 1.4s infinite alternate;
+        }
+
+        .bulb:nth-child(3n+1) {
+            background-color: #FF5500;
+            box-shadow: 0 0 8px #FF5500;
+            animation-delay: 0s;
+        }
+
+        .bulb:nth-child(3n+2) {
+            background-color: #F59E0B;
+            box-shadow: 0 0 8px #F59E0B;
+            animation-delay: 0.45s;
+        }
+
+        .bulb:nth-child(3n) {
+            background-color: #FAF5E4;
+            box-shadow: 0 0 8px #FAF5E4;
+            animation-delay: 0.9s;
+        }
+
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* Wheel Bezel Frame */
+        .wheel-bezel {
+            position: relative;
+            width: min(88vw, 390px);
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            padding: 12px;
+            background: linear-gradient(145deg, #FBBF24 0%, #D97706 48%, #F59E0B 100%);
+            box-shadow:
+                0 16px 34px rgba(11, 29, 51, 0.30),
+                0 0 0 4px #0B1D33,
+                inset 0 0 12px rgba(11, 29, 51, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: block;
+            background-color: #0B1D33;
+        }
+
+        /* Top Pointer at 12 o'clock */
+        .wheel-pointer {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            transform-origin: 50% 18%;
+            filter: drop-shadow(0 4px 8px rgba(11, 29, 51, 0.45));
+        }
+
+        .pointer-tick {
+            animation: pointerTick 0.12s ease-out;
+        }
+
+        @keyframes pointerTick {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            45% { transform: translateX(-50%) rotate(-18deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+
+        /* Center Hub Button */
+        .center-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #FF7833, #FF5500 72%, #C94200 100%);
+            border: 4px solid #FAF5E4;
+            box-shadow:
+                0 0 0 3px #0B1D33,
+                0 8px 18px rgba(0, 0, 0, 0.45);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 15;
+            transition: transform 0.15s ease;
+        }
+
+        .center-hub:hover:not(:disabled) {
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+
+        .center-hub:active:not(:disabled) {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .center-hub:disabled {
+            cursor: not-allowed;
+            opacity: 0.78;
+        }
+
+        /* Primary Tactile SPIN Button */
+        .spin-cta-btn {
+            background: linear-gradient(180deg, #FF6A1A 0%, #FF5500 100%);
+            box-shadow: 0 6px 0 #8F2D00, 0 12px 22px rgba(255, 85, 0, 0.32);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .spin-cta-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #8F2D00, 0 16px 26px rgba(255, 85, 0, 0.42);
+        }
+
+        .spin-cta-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #8F2D00, 0 6px 12px rgba(255, 85, 0, 0.28);
+        }
+
+        .spin-cta-btn:disabled {
+            background: #94A3B8;
+            box-shadow: 0 4px 0 #64748B;
+            cursor: not-allowed;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: linear-gradient(180deg, #16A34A 0%, #15803D 100%);
+            box-shadow: 0 4px 0 #14532D, 0 10px 18px rgba(21, 128, 61, 0.28);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 0 #14532D, 0 12px 22px rgba(21, 128, 61, 0.36);
+        }
+
+        .whatsapp-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #14532D;
+        }
+
+        @keyframes modalReveal {
+            0% { opacity: 0; transform: scale(0.90) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-card {
+            animation: modalReveal 0.26s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+    <!-- Top Concert Light Bulbs -->
+    <div class="concert-lights" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Main Application Container -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-4 max-w-lg mx-auto w-full">
+
+        <!-- Brand & Concert Header -->
+        <header class="text-center mb-4">
+            <div class="inline-flex items-center justify-center gap-2">
+                <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 6C32 6 20 18 20 28C20 34.6274 25.3726 40 32 40C38.6274 40 44 34.6274 44 28C44 22.5 40 16.5 36 12.5C36 17.5 33 20.5 30 20.5C27 20.5 26 16.5 32 6Z" fill="#FF5500"/>
+                    <path d="M13 44H51L47 56.5C46.4 58.3 44.7 59.5 42.8 59.5H21.2C19.3 59.5 17.6 58.3 17 56.5L13 44Z" fill="#0B1D33"/>
+                    <path d="M51 46H54C56.2091 46 58 47.7909 58 50C58 52.2091 56.2091 54 54 54H48" stroke="#0B1D33" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                    <span class="text-[#0B1D33]">চা</span> <span class="text-[#FF5500]">সিক্কা</span>
+                </h1>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-[#0B1D33]/80 mt-0.5">
+                চায়ের কাপে, আভিজাত্যের ছোঁয়া!
+            </p>
+
+            <div class="mt-2.5 inline-flex items-center gap-1.5 bg-[#0B1D33] text-[#FAF5E4] px-4 py-1.5 rounded-full border border-[#F59E0B] shadow-sm">
+                <span class="text-sm sm:text-base font-bold">🎸 বিজয় কনসার্ট স্পেশাল স্পিন 🎉</span>
+            </div>
+
+            <div class="mt-2 flex items-center justify-center gap-2">
+                <p class="text-sm font-semibold text-[#0B1D33]">
+                    স্পিন ঘুরিয়ে জিতে নিন চায়ের আকর্ষণীয় অফার!
+                </p>
+                <button
+                    id="soundToggleBtn"
+                    type="button"
+                    aria-label="সাউন্ড চালু বা বন্ধ করুন"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#0B1D33] text-[#FAF5E4] border border-[#F59E0B]/70 hover:bg-[#17355A] cursor-pointer transition"
+                >
+                    <span id="soundToggleIcon">🔊</span>
+                    <span id="soundToggleLabel">সাউন্ড অন</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Spin Wheel Section -->
+        <section class="w-full flex flex-col items-center">
+            <div class="wheel-bezel">
+                <!-- Top Pointer -->
+                <div id="wheelPointer" class="wheel-pointer" aria-hidden="true">
+                    <svg width="42" height="50" viewBox="0 0 42 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 48L4 15C1.5 10.5 4.7 4 9.8 4H32.2C37.3 4 40.5 10.5 38 15L21 48Z" fill="#F59E0B" stroke="#0B1D33" stroke-width="3.5"/>
+                        <circle cx="21" cy="13.5" r="5" fill="#FAF5E4" stroke="#0B1D33" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- 15-Slice Tea Wheel Canvas -->
+                <canvas id="spinWheelCanvas" class="wheel-canvas"></canvas>
+
+                <!-- Center Hub Button -->
+                <button id="hubBtn" type="button" class="center-hub" aria-label="স্পিন করুন">
+                    SPIN
+                </button>
+            </div>
+
+            <!-- Action Button -->
+            <div class="mt-6 w-full max-w-xs text-center">
+                <button id="spinBtn" type="button" class="spin-cta-btn w-full py-3.5 px-6 rounded-2xl text-white font-bold text-xl tracking-wider cursor-pointer">
+                    SPIN
+                </button>
+                <p id="helperText" class="mt-2.5 text-xs sm:text-sm font-medium text-[#0B1D33]/75">
+                    আজকের কনসার্ট স্পেশাল লাকি ড্র
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 px-4 border-t border-[#0B1D33]/15 bg-[#FAF5E4]">
+        <p class="text-sm font-bold text-[#0B1D33]">ভালো চা, ভালো সময়</p>
+    </footer>
+
+    <!-- Winner Result Modal with WhatsApp Direct Send -->
+    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0B1D33]/80 overflow-y-auto">
+        <div class="modal-card bg-[#FAF5E4] border-4 border-[#FF5500] rounded-3xl max-w-sm w-full p-5 sm:p-6 text-center shadow-2xl my-auto">
+            <div class="inline-block bg-[#FF5500] text-white text-xs font-bold px-4 py-1 rounded-full mb-2">
+                🎉 অভিনন্দন! আপনি জিতেছেন 🎉
+            </div>
+
+            <div class="w-14 h-14 mx-auto my-1.5 rounded-full bg-[#0B1D33] border-2 border-[#F59E0B] flex items-center justify-center">
+                <span id="winnerIcon" class="text-3xl">☕</span>
+            </div>
+
+            <p class="text-xs font-semibold text-[#0B1D33]/70">আপনার বিজয়ী আইটেম</p>
+            <h2 id="winnerName" class="text-xl sm:text-2xl font-bold text-[#0B1D33] mt-0.5 leading-snug">
+                রেগুলার দুধ চা
+            </h2>
+            <p id="winnerPrice" class="text-xs font-bold text-[#FF5500] mt-0.5">
+                মেনু মূল্য: ২০৳
+            </p>
+
+            <!-- Coupon Box -->
+            <div class="mt-3.5 bg-white border-2 border-dashed border-[#0B1D33]/35 rounded-2xl p-3">
+                <p class="text-[11px] font-semibold text-[#0B1D33]/70">কাউন্টার কুপন কোড</p>
+                <div class="flex items-center justify-center gap-2 mt-1">
+                    <span id="couponCode" class="text-2xl font-mono font-bold tracking-widest text-[#FF5500]">
+                        CS-1024
+                    </span>
+                    <button id="copyCouponBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#FAF5E4] hover:bg-orange-100 text-xs font-bold text-[#0B1D33] border border-[#0B1D33]/20 cursor-pointer">
+                        কপি
+                    </button>
+                </div>
+                <p id="copyFeedback" class="text-[11px] font-bold text-emerald-700 h-4 mt-1"></p>
+            </div>
+
+            <!-- Optional Customer Name / Note Input -->
+            <div class="mt-3 text-left">
+                <label for="customerNoteInput" class="block text-[11px] font-bold text-[#0B1D33]/80 mb-1">
+                    কাস্টমারের নাম বা টেবিল/নোট (ঐচ্ছিক)
+                </label>
+                <input
+                    id="customerNoteInput"
+                    type="text"
+                    placeholder="যেমন: রাফি / কনসার্ট গেট সাইড"
+                    class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#0B1D33]/25 text-[#0B1D33] focus:outline-none focus:border-[#FF5500]"
+                >
+            </div>
+
+            <!-- Direct WhatsApp Send Button to 01724230060 (8801724230060) -->
+            <div class="mt-3.5">
+                <a
+                    id="whatsappSendBtn"
+                    href="https://wa.me/8801724230060"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="whatsapp-btn w-full py-3 px-4 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 no-underline"
+                >
+                    <span>📲</span>
+                    <span>হোয়াটসঅ্যাপে কুপন পাঠান (01724230060)</span>
+                </a>
+
+                <!-- Fallback Preview & Direct Link -->
+                <div class="mt-2 bg-white/80 border border-[#0B1D33]/15 rounded-xl p-2 text-left">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold text-[#0B1D33]/70">হোয়াটসঅ্যাপ মেসেজ প্রিভিউ:</span>
+                        <a id="whatsappFallbackLink" href="https://wa.me/8801724230060" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-[#15803D] underline">
+                            সরাসরি লিংক খুলুন
+                        </a>
+                    </div>
+                    <p id="whatsappPreviewText" class="text-[11px] text-[#0B1D33] whitespace-pre-line mt-1 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <p class="mt-3.5 text-[11px] font-bold text-[#0B1D33]/75">
+                কুপন কোডটি সংরক্ষণ করুন বা হোয়াটসঅ্যাপে পাঠিয়ে দিন
+            </p>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ১৫টি চা আইটেম (কোনো স্ন্যাক নেই; স্ক্রিনে কোনো শর্ত বা পার্সেন্টেজ নেই)
+         * গোপন ওয়েটেড লজিক:
+         * - 'popular' (৯০% মোট সম্ভাবনা): রেগুলার দুধ চা (৩০%), সিক্কা চা (মটকা চা) (৩০%), কফি দুধ চা (৩০%)
+         * - 'other' (১০% মোট সম্ভাবনা): বাকি ১২টি চা আইটেমের মধ্যে সমানভাবে বণ্টিত
+         */
+        const TEA_MENU_ITEMS = [
+            { name: "রেগুলার দুধ চা", price: "২০৳", icon: "☕", tier: "popular" },
+            { name: "তেঁতুল চা", price: "৩০৳", icon: "🍹", tier: "other" },
+            { name: "লেবু চা", price: "৩০৳", icon: "🍋", tier: "other" },
+            { name: "গ্রিন টি", price: "৩০৳", icon: "🍃", tier: "other" },
+            { name: "সিক্কা চা (মটকা চা)", price: "৩০৳", icon: "🏺", tier: "popular" },
+            { name: "কফি দুধ চা", price: "৩০৳", icon: "🧋", tier: "popular" },
+            { name: "মাসালা দুধ চা", price: "৩৯৳", icon: "✨", tier: "other" },
+            { name: "হরলিক্স দুধ চা", price: "৩৯৳", icon: "🥛", tier: "other" },
+            { name: "মালাই চা", price: "৪৯৳", icon: "🍵", tier: "other" },
+            { name: "চকোলেট দুধ চা", price: "৫৯৳", icon: "🍫", tier: "other" },
+            { name: "তন্দুরি চা", price: "৫৯৳", icon: "🔥", tier: "other" },
+            { name: "রেগুলার এডিবল দুধ চা", price: "৫৯৳", icon: "🧇", tier: "other" },
+            { name: "রেগুলার এডিবল মাসালা দুধ চা", price: "৫৯৳", icon: "🍪", tier: "other" },
+            { name: "চকোলেট এডিবল মালাই চা", price: "৭৯৳", icon: "🍨", tier: "other" },
+            { name: "ভ্যানিলা এডিবল মালাই চা", price: "৭৯৳", icon: "🍨", tier: "other" }
+        ];
+
+        const WHATSAPP_NUMBER_INTL = "8801724230060";
+
+        const SLICE_COLORS = [
+            { bg: "#0B1D33", fg: "#FAF5E4" },
+            { bg: "#FF5500", fg: "#FFFFFF" },
+            { bg: "#0F766E", fg: "#FAF5E4" },
+            { bg: "#D97706", fg: "#FFFFFF" },
+            { bg: "#1E3A5F", fg: "#FAF5E4" }
+        ];
+
+        const canvas = document.getElementById("spinWheelCanvas");
+        const ctx = canvas.getContext("2d");
+        const pointer = document.getElementById("wheelPointer");
+        const hubBtn = document.getElementById("hubBtn");
+        const spinBtn = document.getElementById("spinBtn");
+        const helperText = document.getElementById("helperText");
+
+        const winnerModal = document.getElementById("winnerModal");
+        const winnerIcon = document.getElementById("winnerIcon");
+        const winnerName = document.getElementById("winnerName");
+        const winnerPrice = document.getElementById("winnerPrice");
+        const couponCode = document.getElementById("couponCode");
+        const copyCouponBtn = document.getElementById("copyCouponBtn");
+        const copyFeedback = document.getElementById("copyFeedback");
+        const customerNoteInput = document.getElementById("customerNoteInput");
+        const whatsappSendBtn = document.getElementById("whatsappSendBtn");
+        const whatsappFallbackLink = document.getElementById("whatsappFallbackLink");
+        const whatsappPreviewText = document.getElementById("whatsappPreviewText");
+        const soundToggleBtn = document.getElementById("soundToggleBtn");
+        const soundToggleIcon = document.getElementById("soundToggleIcon");
+        const soundToggleLabel = document.getElementById("soundToggleLabel");
+
+        const sliceCount = TEA_MENU_ITEMS.length;
+        const sliceAngle = (Math.PI * 2) / sliceCount;
+
+        let currentAngle = 0;
+        let spinning = false;
+        let hasSpunCurrentOrder = false;
+        let lastTickSlice = -1;
+        let spinElapsedRatio = 0;
+        let currentWonTea = TEA_MENU_ITEMS[0];
+        let currentCouponCode = "CS-1000";
+        let soundEnabled = true;
+        let audioCtx = null;
+        let masterGain = null;
+        let noiseBuffer = null;
+
+        /**
+         * উৎসব ও কনসার্ট-অনুপ্রাণিত Web Audio API সাউন্ড ইঞ্জিন
+         * (কোনো বাইরের অডিও ফাইল ছাড়াই, মিউট টগল মেনে চলে)
+         */
+        function ensureAudioContext() {
+            if (!soundEnabled) return null;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return null;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+                    masterGain.connect(audioCtx.destination);
+                }
+                if (!noiseBuffer && audioCtx) {
+                    const bufferSize = audioCtx.sampleRate * 1.2;
+                    noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                return audioCtx;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function playTapSound() {
+            const ctxAudio = ensureAudioContext();
+            if (!ctxAudio || !masterGain) return;
+            try {
+                const now = ctxAudio.currentTime;
+                const osc = ctxAudio.createOscillator();
+                const gain = ctxAudio.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(290, now + 0.065);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + 0.075);
+            } catch (err) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        /**
+         * স্পিন শুরু করার মজার বাটন প্রেস + কনসার্ট হুশ সাউন্ড
+         */
+        function playSpinLaunchSound() {
+            const ctxAudio = ensureAudioContext();
+            if (!ctxAudio || !masterGain) return;
+            try {
+                const now = ctxAudio.currentTime;
+
+                // Crisp snap + rising pitch sweep
+                const osc = ctxAudio.createOscillator();
+                const oscGain = ctxAudio.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(760, now + 0.24);
+
+                const lpFilter = ctxAudio.createBiquadFilter();
+                lpFilter.type = "lowpass";
+                lpFilter.frequency.setValueAtTime(1400, now);
+                lpFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.24);
+
+                oscGain.gain.setValueAtTime(0.001, now);
+                oscGain.gain.linearRampToValueAtTime(0.13, now + 0.025);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+                osc.connect(lpFilter);
+                lpFilter.connect(oscGain);
+                oscGain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.27);
+
+                // Filtered noise whoosh for lively momentum
+                if (noiseBuffer) {
+                    const noise = ctxAudio.createBufferSource();
+                    noise.buffer = noiseBuffer;
+
+                    const bpFilter = ctxAudio.createBiquadFilter();
+                    bpFilter.type = "bandpass";
+                    bpFilter.Q.setValueAtTime(2.2, now);
+                    bpFilter.frequency.setValueAtTime(320, now);
+                    bpFilter.frequency.exponentialRampToValueAtTime(1850, now + 0.28);
+
+                    const nGain = ctxAudio.createGain();
+                    nGain.gain.setValueAtTime(0.001, now);
+                    nGain.gain.linearRampToValueAtTime(0.14, now + 0.06);
+                    nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.30);
+
+                    noise.connect(bpFilter);
+                    bpFilter.connect(nGain);
+                    nGain.connect(masterGain);
+                    noise.start(now);
+                    noise.stop(now + 0.31);
+                }
+            } catch (err) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        /**
+         * প্রতি স্লাইস পয়েন্টার পার হওয়ার সময় ডায়নামিক উডেন/ম্যারিম্বা টিক সাউন্ড
+         * (স্পিন ধীর হওয়ার সাথে সাথে সাসপেন্স বাড়াতে পিচ কিছুটা বাড়ে)
+         */
+        function playTickSound(progressRatio = 0) {
+            const ctxAudio = ensureAudioContext();
+            if (!ctxAudio || !masterGain) return;
+            try {
+                const now = ctxAudio.currentTime;
+                const clamped = Math.max(0, Math.min(1, progressRatio));
+                const suspenseBoost = Math.pow(clamped, 1.8) * 260;
+
+                const osc = ctxAudio.createOscillator();
+                const gain = ctxAudio.createGain();
+
+                osc.type = "triangle";
+                const baseFreq = 660 + suspenseBoost;
+                osc.frequency.setValueAtTime(baseFreq, now);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.44, now + 0.042);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.004);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.045);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } catch (err) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        /**
+         * জয়ের মুহূর্তে উৎসবের ব্রাস/চাইম ফ্যানফেয়ার + স্পার্কল আরপেজিও
+         * (স্পেশাল/বড় আইটেমে বাড়তি সেলিব্রেশন ফ্লারিশ)
+         */
+        function playWinChime(isBigSpecial = false) {
+            const ctxAudio = ensureAudioContext();
+            if (!ctxAudio || !masterGain) return;
+            try {
+                const now = ctxAudio.currentTime + 0.02;
+
+                // Festive brass-like chord fanfare (C5 - E5 - G5 - C6)
+                const fanfareNotes = [
+                    { freq: 523.25, offset: 0.0, dur: 0.16, vol: 0.15 },
+                    { freq: 659.25, offset: 0.09, dur: 0.16, vol: 0.15 },
+                    { freq: 783.99, offset: 0.18, dur: 0.18, vol: 0.16 },
+                    { freq: 1046.50, offset: 0.28, dur: 0.52, vol: 0.20 }
+                ];
+
+                fanfareNotes.forEach((n) => {
+                    const startAt = now + n.offset;
+                    const osc = ctxAudio.createOscillator();
+                    const filter = ctxAudio.createBiquadFilter();
+                    const gain = ctxAudio.createGain();
+
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(n.freq, startAt);
+
+                    filter.type = "lowpass";
+                    filter.frequency.setValueAtTime(n.freq * 3.2, startAt);
+                    filter.frequency.exponentialRampToValueAtTime(n.freq * 1.4, startAt + n.dur);
+
+                    gain.gain.setValueAtTime(0.001, startAt);
+                    gain.gain.linearRampToValueAtTime(n.vol, startAt + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, startAt + n.dur);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(masterGain);
+
+                    osc.start(startAt);
+                    osc.stop(startAt + n.dur + 0.02);
+                });
+
+                // Sparkle bell arpeggio for lively festival feel
+                const sparkleFreqs = isBigSpecial
+                    ? [1046.5, 1318.5, 1567.98, 2093.0, 2637.0]
+                    : [1046.5, 1318.5, 1567.98, 2093.0];
+
+                sparkleFreqs.forEach((freq, idx) => {
+                    const startAt = now + 0.34 + idx * 0.075;
+                    const osc = ctxAudio.createOscillator();
+                    const gain = ctxAudio.createGain();
+
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, startAt);
+
+                    gain.gain.setValueAtTime(0.001, startAt);
+                    gain.gain.linearRampToValueAtTime(0.11, startAt + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.0006, startAt + 0.28);
+
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+
+                    osc.start(startAt);
+                    osc.stop(startAt + 0.30);
+                });
+            } catch (err) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        /**
+         * কুপন কপি বা হোয়াটসঅ্যাপে পাঠানোর সময় সফট কনফার্মেশন চাইম
+         */
+        function playSoftNotifyChime() {
+            const ctxAudio = ensureAudioContext();
+            if (!ctxAudio || !masterGain) return;
+            try {
+                const now = ctxAudio.currentTime;
+                const notes = [659.25, 987.77];
+                notes.forEach((freq, idx) => {
+                    const t = now + idx * 0.08;
+                    const osc = ctxAudio.createOscillator();
+                    const gain = ctxAudio.createGain();
+
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, t);
+
+                    gain.gain.setValueAtTime(0.001, t);
+                    gain.gain.linearRampToValueAtTime(0.12, t + 0.012);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.18);
+
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+
+                    osc.start(t);
+                    osc.stop(t + 0.20);
+                });
+            } catch (err) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        function updateSoundToggleUI() {
+            if (soundEnabled) {
+                soundToggleIcon.textContent = "🔊";
+                soundToggleLabel.textContent = "সাউন্ড অন";
+            } else {
+                soundToggleIcon.textContent = "🔇";
+                soundToggleLabel.textContent = "সাউন্ড অফ";
+            }
+        }
+
+        function resizeAndDrawWheel() {
+            const rect = canvas.getBoundingClientRect();
+            const logicalSize = rect.width > 40 ? rect.width : 350;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+            canvas.width = Math.round(logicalSize * dpr);
+            canvas.height = Math.round(logicalSize * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            renderWheel(logicalSize);
+        }
+
+        function renderWheel(size) {
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 4;
+            const textRadius = radius - 18;
+            const innerClearance = 44;
+
+            ctx.clearRect(0, 0, size, size);
+
+            for (let i = 0; i < sliceCount; i++) {
+                const start = currentAngle + i * sliceAngle;
+                const end = start + sliceAngle;
+                const mid = start + sliceAngle / 2;
+                const palette = SLICE_COLORS[i % SLICE_COLORS.length];
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = palette.bg;
+                ctx.fill();
+
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = "#FAF5E4";
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(mid);
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = palette.fg;
+
+                const fontSize = Math.max(10, Math.min(13, size * 0.032));
+                ctx.font = `700 ${fontSize}px "Hind Siliguri", "Noto Sans Bengali", sans-serif`;
+
+                const maxLabelWidth = textRadius - innerClearance;
+                ctx.fillText(TEA_MENU_ITEMS[i].name, textRadius, 0, maxLabelWidth);
+                ctx.restore();
+            }
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius - 2, 0, Math.PI * 2);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#F59E0B";
+            ctx.stroke();
+
+            for (let i = 0; i < sliceCount; i++) {
+                const pegAngle = currentAngle + i * sliceAngle;
+                const px = cx + Math.cos(pegAngle) * (radius - 7);
+                const py = cy + Math.sin(pegAngle) * (radius - 7);
+
+                ctx.beginPath();
+                ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = "#FAF5E4";
+                ctx.fill();
+            }
+        }
+
+        /**
+         * ৯০% সম্ভাবনা: রেগুলার দুধ চা (৩০%), সিক্কা চা (মটকা চা) (৩০%), কফি দুধ চা (৩০%)
+         * ১০% সম্ভাবনা: বাকি ১২টি চা আইটেমের মধ্যে সমানভাবে বণ্টিত
+         */
+        function pickWeightedWinnerIndex() {
+            const roll = Math.random();
+            if (roll < 0.90) {
+                const popularIndices = [];
+                TEA_MENU_ITEMS.forEach((item, idx) => {
+                    if (item.tier === "popular") popularIndices.push(idx);
+                });
+                return popularIndices[Math.floor(Math.random() * popularIndices.length)];
+            } else {
+                const otherIndices = [];
+                TEA_MENU_ITEMS.forEach((item, idx) => {
+                    if (item.tier === "other") otherIndices.push(idx);
+                });
+                return otherIndices[Math.floor(Math.random() * otherIndices.length)];
+            }
+        }
+
+        function getActiveSliceAtPointer(angle) {
+            const topPointerAngle = (3 * Math.PI) / 2;
+            let diff = (topPointerAngle - angle) % (Math.PI * 2);
+            if (diff < 0) diff += Math.PI * 2;
+            return Math.floor(diff / sliceAngle) % sliceCount;
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3.5);
+        }
+
+        function startWheelSpin() {
+            if (spinning || hasSpunCurrentOrder) return;
+
+            playSpinLaunchSound();
+            spinning = true;
+            hubBtn.disabled = true;
+            spinBtn.disabled = true;
+            spinBtn.textContent = "SPINNING...";
+            spinElapsedRatio = 0;
+
+            const targetIdx = pickWeightedWinnerIndex();
+            const wonTea = TEA_MENU_ITEMS[targetIdx];
+
+            const topPointerAngle = (3 * Math.PI) / 2;
+            const targetCenterAngle = (targetIdx + 0.5) * sliceAngle;
+
+            let desiredMod = (topPointerAngle - targetCenterAngle) % (Math.PI * 2);
+            if (desiredMod < 0) desiredMod += Math.PI * 2;
+
+            const currentMod = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            let deltaToTarget = desiredMod - currentMod;
+            if (deltaToTarget <= 0) deltaToTarget += Math.PI * 2;
+
+            const extraRotations = 6 + Math.floor(Math.random() * 3);
+            const totalSpinDelta = extraRotations * Math.PI * 2 + deltaToTarget;
+
+            const initialAngle = currentAngle;
+            const duration = 4200;
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                spinElapsedRatio = progress;
+                const eased = easeOutCubic(progress);
+
+                currentAngle = initialAngle + totalSpinDelta * eased;
+                resizeAndDrawWheel();
+
+                const activeSlice = getActiveSliceAtPointer(currentAngle);
+                if (activeSlice !== lastTickSlice) {
+                    lastTickSlice = activeSlice;
+                    playTickSound(spinElapsedRatio);
+                    pointer.classList.remove("pointer-tick");
+                    void pointer.offsetWidth;
+                    pointer.classList.add("pointer-tick");
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    currentAngle = initialAngle + totalSpinDelta;
+                    resizeAndDrawWheel();
+                    spinning = false;
+                    hasSpunCurrentOrder = true;
+                    spinBtn.textContent = "COMPLETED";
+                    helperText.textContent = "এই অর্ডারের স্পিন সম্পন্ন হয়েছে";
+                    showWinnerModal(wonTea);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function generateCouponCode() {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return `CS-${num}`;
+        }
+
+        function buildWhatsAppMessage(tea, code, note) {
+            const cleanNote = (note || "").trim();
+            const lines = [
+                "🎸 *চা সিক্কা — বিজয় কনসার্ট স্পেশাল স্পিন অফার*",
+                `☕ *জিতেছেন:* ${tea.name} (${tea.price})`,
+                `🎟️ *কুপন কোড:* ${code}`
+            ];
+            if (cleanNote) {
+                lines.push(`📝 *নোট/কাস্টমার:* ${cleanNote}`);
+            }
+            lines.push("ভালো চা, ভালো সময়!");
+            return lines.join("\n");
+        }
+
+        function updateWhatsAppLinks() {
+            const noteText = customerNoteInput.value;
+            const message = buildWhatsAppMessage(currentWonTea, currentCouponCode, noteText);
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${encodedMsg}`;
+
+            whatsappSendBtn.href = waUrl;
+            whatsappFallbackLink.href = waUrl;
+            whatsappPreviewText.textContent = message;
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ["#FF5500", "#0B1D33", "#F59E0B", "#FAF5E4"]
+                });
+            }
+        }
+
+        function showWinnerModal(tea) {
+            currentWonTea = tea;
+            currentCouponCode = generateCouponCode();
+
+            winnerIcon.textContent = tea.icon;
+            winnerName.textContent = tea.name;
+            winnerPrice.textContent = `মেনু মূল্য: ${tea.price}`;
+            couponCode.textContent = currentCouponCode;
+            copyFeedback.textContent = "";
+            customerNoteInput.value = "";
+
+            updateWhatsAppLinks();
+
+            winnerModal.classList.remove("hidden");
+            winnerModal.classList.add("flex");
+            const isBigSpecial = tea.tier === "other";
+            playWinChime(isBigSpecial);
+            triggerConfetti();
+        }
+
+        soundToggleBtn.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            updateSoundToggleUI();
+            if (soundEnabled) {
+                playTapSound();
+            }
+        });
+
+        hubBtn.addEventListener("click", startWheelSpin);
+        spinBtn.addEventListener("click", startWheelSpin);
+        customerNoteInput.addEventListener("input", updateWhatsAppLinks);
+
+        copyCouponBtn.addEventListener("click", () => {
+            const textToCopy = couponCode.textContent.trim();
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                copyFeedback.textContent = "কুপন কোড কপি হয়েছে";
+                playSoftNotifyChime();
+            } catch (e) {
+                copyFeedback.textContent = "কুপন কোড: " + textToCopy;
+                playSoftNotifyChime();
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        whatsappSendBtn.addEventListener("click", () => {
+            playSoftNotifyChime();
+        });
+
+        whatsappFallbackLink.addEventListener("click", () => {
+            playSoftNotifyChime();
+        });
+
+        window.addEventListener("resize", resizeAndDrawWheel);
+        window.addEventListener("load", () => {
+            updateSoundToggleUI();
+            resizeAndDrawWheel();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(resizeAndDrawWheel);
+            }
+        });
+
+        updateSoundToggleUI();
+        resizeAndDrawWheel();
+    </script>
+</body>
+</html>
